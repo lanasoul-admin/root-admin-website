@@ -1,0 +1,54 @@
+backend:
+  name: github
+  repo: lanasoul-admin/root-admin-website
+  branch: main
+
+media_folder: "public/images"
+public_folder: "/images"
+
+locale: "ru"
+
+collections:
+  - name: "services"
+    label: "Услуги"
+    folder: "src/content/services"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Заголовок", name: "title", widget: "string" }
+      - { label: "Slug", name: "slug", widget: "string" }
+      - { label: "Meta title", name: "metaTitle", widget: "string", required: false }
+      - { label: "Meta description", name: "metaDescription", widget: "text", required: false }
+      - { label: "Ключевые слова", name: "keywords", widget: "list", required: false }
+      - { label: "Краткое описание", name: "summary", widget: "text" }
+      - { label: "CTA", name: "cta", widget: "string", required: false }
+      - { label: "Текст", name: "body", widget: "markdown" }
+
+  - name: "cases"
+    label: "Кейсы"
+    folder: "src/content/cases"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Заголовок", name: "title", widget: "string" }
+      - { label: "Slug", name: "slug", widget: "string" }
+      - { label: "Meta title", name: "metaTitle", widget: "string", required: false }
+      - { label: "Meta description", name: "metaDescription", widget: "text", required: false }
+      - { label: "Ситуация", name: "situation", widget: "text" }
+      - { label: "Результат", name: "result", widget: "text" }
+      - { label: "Текст", name: "body", widget: "markdown" }
+
+  - name: "blog"
+    label: "Статьи"
+    folder: "src/content/blog"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Заголовок", name: "title", widget: "string" }
+      - { label: "Slug", name: "slug", widget: "string" }
+      - { label: "Дата", name: "date", widget: "datetime" }
+      - { label: "Meta title", name: "metaTitle", widget: "string", required: false }
+      - { label: "Meta description", name: "metaDescription", widget: "text", required: false }
+      - { label: "Категория", name: "category", widget: "string", required: false }
+      - { label: "Ключевые слова", name: "keywords", widget: "list", required: false }
+      - { label: "Текст", name: "body", widget: "markdown" }

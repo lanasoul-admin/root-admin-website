@@ -1,0 +1,24 @@
+---
+import '../styles/global.css';
+
+const {
+  title = 'Root Admin Solutions — внешний административный штаб для бизнеса в Польше',
+  description = 'Документы, faktury, ZUS, сотрудники, письма из urzędów, договоры и операционный хаос под контролем. Без фиксированной абонентской платы.'
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

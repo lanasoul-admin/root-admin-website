@@ -1,0 +1,212 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const problems = [
+  ['Документы живут в чатах', 'Faktury, договоры, сканы, письма и данные сотрудников лежат в WhatsApp, Telegram, почте и на телефоне владельца.'],
+  ['Бухгалтер постоянно что-то просит', 'Księgowa ждёт документы, владелец ищет файлы, сроки двигаются, раздражение растёт.'],
+  ['Сотрудники требуют контроля', 'Umowa zlecenia, ZUS, PESEL, karta pobytu, BHP и сроки легализации держатся на памяти владельца.'],
+  ['Письма из urzędów откладываются', 'ZUS, Urząd Skarbowy, PIP или другой urząd присылает письмо, но непонятно, кто отвечает и до какой даты.'],
+  ['Договоры вспоминают после конфликта', 'Оплата, ответственность, załączniki, harmonogram и kary umowne начинают читать, когда уже поздно.'],
+  ['Владелец стал диспетчером', 'Все вопросы идут к нему: документы, оплаты, сотрудники, клиенты, бухгалтер, юрист, сроки и задачи.']
+];
+
+const services = [
+  ['Документы и архив', 'Google Drive, структура папок, сортировка, переименование, реестр документов, список недостающих файлов.'],
+  ['Документы для бухгалтерии', 'Подготовка faktur, договоров, выписок, отчётов и пакетов для księgowej.'],
+  ['Письма из urzędów', 'Разбор писем из ZUS, Urząd Skarbowy, PIP и других органов, фиксация сроков, подготовка документов специалисту.'],
+  ['Работники и легализация', 'Данные сотрудников, PESEL, karta pobytu, zezwolenia, oświadczenia, umowa zlecenia, ZUS, BHP.'],
+  ['Договоры и риск-контроль', 'Первичный разбор договора, список рисков, załączniki, aneks, kary umowne, подготовка вопросов юристу.'],
+  ['Строительный блок', 'Harmonogram, kosztorys, контроль этапов, материалы, фотофиксация, проверка темпа работ, анализ потерь.']
+];
+---
+
+<BaseLayout>
+  <Header />
+
+  <main>
+    <section class="ras-bg-grid ras-stripes relative overflow-hidden px-6 pb-28 pt-36">
+      <div class="absolute right-[-120px] top-28 h-72 w-72 rotate-45 border border-ras-cyan/20"></div>
+      <div class="absolute bottom-20 left-[-80px] h-44 w-44 rotate-45 border border-ras-cyan/10"></div>
+
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-8 inline-flex items-center gap-3 rounded-full border border-ras-cyan/30 bg-ras-cyan/10 px-5 py-2 text-sm font-bold text-ras-cyan">
+          <span class="h-2 w-2 rounded-full bg-ras-cyan"></span>
+          Pay-as-you-go · без фиксированной абонентки
+        </div>
+
+        <div class="max-w-5xl">
+          <h1 class="text-5xl font-black leading-[0.95] tracking-tight text-ras-text md:text-7xl">
+            Внешний административный штаб для бизнеса в Польше
+          </h1>
+          <p class="mt-8 max-w-3xl text-xl leading-relaxed text-ras-muted md:text-2xl">
+            Документы, faktury, ZUS, сотрудники, umowa zlecenia, письма из urzędów, договоры и операционный хаос — под контролем.
+          </p>
+          <p class="mt-4 max-w-3xl text-lg leading-relaxed text-ras-text">
+            Без фиксированной абонентской платы: вы платите только за фактически выполненные операции.
+          </p>
+
+          <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+            <a href="#contact" class="zigzag inline-flex items-center justify-center bg-ras-cyan px-8 py-5 font-black text-ras-black shadow-[0_0_35px_rgba(69,240,230,0.22)]">
+              Начать с диагностики
+            </a>
+            <a href="#pricing" class="inline-flex items-center justify-center rounded-2xl border border-ras-cyan/35 px-8 py-5 font-bold text-ras-cyan hover:bg-ras-cyan/10">
+              Посмотреть модель оплаты
+            </a>
+          </div>
+
+          <div class="mt-12 flex flex-wrap gap-4 text-sm font-bold text-ras-muted">
+            <span class="rounded-full border border-ras-border bg-ras-panel px-4 py-2">JDG / Sp. z o.o.</span>
+            <span class="rounded-full border border-ras-border bg-ras-panel px-4 py-2">ZUS / faktury / urzędy</span>
+            <span class="rounded-full border border-ras-border bg-ras-panel px-4 py-2">Сотрудники и легализация</span>
+            <span class="rounded-full border border-ras-border bg-ras-panel px-4 py-2">Документы для księgowej</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="problems" class="bg-ras-black px-6 py-24">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center">
+          <p class="font-black uppercase tracking-[0.3em] text-ras-cyan">Pain points</p>
+          <h2 class="mt-4 text-4xl font-black text-ras-text md:text-6xl">Узнаёте свой бизнес?</h2>
+          <p class="mx-auto mt-6 max-w-3xl text-xl text-ras-muted">
+            Эти ситуации знакомы владельцам малого бизнеса в Польше.
+          </p>
+        </div>
+
+        <div class="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {problems.map(([title, text]) => (
+            <div class="group relative overflow-hidden rounded-3xl border border-ras-border bg-ras-panel p-8">
+              <div class="absolute right-[-40px] top-[-40px] h-32 w-32 rotate-45 border border-ras-cyan/10 transition group-hover:border-ras-cyan/30"></div>
+              <div class="mb-8 h-1 w-16 bg-ras-cyan"></div>
+              <h3 class="text-2xl font-black text-ras-text">{title}</h3>
+              <p class="mt-5 leading-relaxed text-ras-muted">{text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="solution" class="bg-ras-panel px-6 py-24">
+      <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2 lg:items-center">
+        <div>
+          <p class="font-black uppercase tracking-[0.3em] text-ras-cyan">Solution</p>
+          <h2 class="mt-4 text-4xl font-black text-ras-text md:text-6xl">
+            Наводим порядок там, где бизнес разваливается по мелочам
+          </h2>
+          <p class="mt-8 text-xl leading-relaxed text-ras-muted">
+            Мы не заменяем бухгалтера, юриста или налогового консультанта. Мы закрываем операционный слой между владельцем, документами, сотрудниками, специалистами и сроками.
+          </p>
+        </div>
+
+        <div class="rounded-3xl border border-ras-border bg-ras-black p-8">
+          {['Диагностика', 'Карта проблем', 'Микрооперации', 'Контроль', 'Отчётность'].map((item, index) => (
+            <div class="flex items-center gap-5 border-b border-ras-border py-5 last:border-b-0">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ras-cyan text-lg font-black text-ras-black">{index + 1}</div>
+              <div class="text-xl font-black text-ras-text">{item}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="bg-ras-black px-6 py-24">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center">
+          <p class="font-black uppercase tracking-[0.3em] text-ras-cyan">Services</p>
+          <h2 class="mt-4 text-4xl font-black text-ras-text md:text-6xl">Что мы берём под контроль</h2>
+        </div>
+
+        <div class="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {services.map(([title, text]) => (
+            <div class="rounded-3xl border border-ras-border bg-ras-panel p-8 transition hover:border-ras-cyan/50">
+              <div class="mb-8 h-12 w-12 rounded-2xl border border-ras-cyan/30 bg-ras-cyan/10"></div>
+              <h3 class="text-2xl font-black text-ras-text">{title}</h3>
+              <p class="mt-5 leading-relaxed text-ras-muted">{text}</p>
+              <a href="/services" class="mt-6 inline-block font-bold text-ras-cyan">Подробнее →</a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="bg-ras-panel px-6 py-24">
+      <div class="mx-auto max-w-7xl">
+        <div class="max-w-4xl">
+          <p class="font-black uppercase tracking-[0.3em] text-ras-cyan">Pay-as-you-go</p>
+          <h2 class="mt-4 text-4xl font-black text-ras-text md:text-6xl">Нет операций — нет счёта</h2>
+          <p class="mt-8 text-xl leading-relaxed text-ras-muted">
+            У Root Admin Solutions нет фиксированной абонентской платы. Вы платите не за “ведение” и не за “мы рядом”, а за конкретно выполненные действия.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 lg:grid-cols-2">
+          {[
+            ['Разобрать письмо из ZUS', 'фиксируем срок, суть, документы и следующий шаг'],
+            ['Подготовить пакет księgowej', 'faktury, договоры, выписки, отчёты, недостающие документы'],
+            ['Собрать данные сотрудника', 'PESEL, адрес, документы, статус, данные для umowa zlecenia'],
+            ['Сделать weekly-отчёт владельцу', 'что сделано, что висит, где нужен ответ владельца']
+          ].map(([title, text]) => (
+            <div class="flex gap-5 rounded-3xl border border-ras-border bg-ras-black p-6">
+              <div class="mt-1 h-4 w-4 shrink-0 rounded-full bg-ras-cyan"></div>
+              <div>
+                <h3 class="text-xl font-black text-ras-text">{title}</h3>
+                <p class="mt-2 text-ras-muted">{text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="cases" class="bg-ras-black px-6 py-24">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center">
+          <p class="font-black uppercase tracking-[0.3em] text-ras-cyan">Situations</p>
+          <h2 class="mt-4 text-4xl font-black text-ras-text md:text-6xl">С какими ситуациями приходят клиенты</h2>
+        </div>
+
+        <div class="mt-16 grid gap-6 md:grid-cols-2">
+          {[
+            'Бухгалтер опять просит документы, а я не знаю, где они',
+            'Работник вышел на объект, но документы ещё не собраны',
+            'Пришло письмо из ZUS, и никто не понял, что делать',
+            'Договор подписали, а приложения забыли',
+            'Материалы на стройке исчезают, виноватых нет',
+            'Я трачу вечера на задачи, которые не должен делать владелец'
+          ].map((item) => (
+            <div class="rounded-3xl border border-ras-border bg-ras-panel p-8 text-xl font-bold text-ras-text">
+              “{item}”
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="ras-bg-grid px-6 py-24">
+      <div class="mx-auto max-w-4xl text-center">
+        <p class="inline-flex rounded-full border border-ras-cyan/30 bg-ras-cyan/10 px-5 py-2 font-bold text-ras-cyan">КОРЕНЬ · РАСЧЕТ · ЩИТ</p>
+        <h2 class="mt-6 text-4xl font-black text-ras-text md:text-6xl">Бизнес не должен держаться на памяти владельца</h2>
+        <p class="mx-auto mt-6 max-w-3xl text-xl leading-relaxed text-ras-muted">
+          Оставьте заявку — разберём, где ваша фирма теряет время, деньги или контроль, и предложим первый участок для наведения порядка.
+        </p>
+
+        <form class="mt-12 rounded-3xl border border-ras-border bg-ras-panel p-6 text-left">
+          <div class="grid gap-4 md:grid-cols-2">
+            <input class="rounded-2xl border border-ras-border bg-ras-black px-5 py-4 text-ras-text outline-none focus:border-ras-cyan" placeholder="Ваше имя" />
+            <input class="rounded-2xl border border-ras-border bg-ras-black px-5 py-4 text-ras-text outline-none focus:border-ras-cyan" placeholder="Телефон / WhatsApp" />
+          </div>
+          <input class="mt-4 w-full rounded-2xl border border-ras-border bg-ras-black px-5 py-4 text-ras-text outline-none focus:border-ras-cyan" placeholder="Email" />
+          <textarea class="mt-4 h-36 w-full rounded-2xl border border-ras-border bg-ras-black px-5 py-4 text-ras-text outline-none focus:border-ras-cyan" placeholder="Что болит сейчас? Документы, сотрудники, письма, договоры, стройка, оплата?"></textarea>
+          <button class="zigzag mt-5 w-full bg-ras-cyan px-8 py-5 font-black text-ras-black">
+            Начать с диагностики
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
